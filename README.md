@@ -1,61 +1,72 @@
-🚀 Notes App (Flask + SQLite + AWS Ready)
+# 🚀 Notes App (Flask + SQLite + AWS Ready)
 
-A simple yet powerful Notes Web Application built using Flask, SQLite, and modern features like:
+A simple yet powerful **Notes Web Application** built using **Flask**, **SQLite**, and modern features like:
 
-✔ Create notes
-✔ Edit notes
-✔ Delete notes
-✔ Upload images
-✔ Tag notes
-✔ Soft Delete (Trash)
-✔ Search notes
-✔ Sort notes
-✔ Authentication (Register + Login)
+- ✔ Create notes  
+- ✔ Edit notes  
+- ✔ Delete notes  
+- ✔ Upload images  
+- ✔ Tag notes  
+- ✔ Soft Delete (Trash)  
+- ✔ Search notes  
+- ✔ Sort notes  
+- ✔ Authentication (Register + Login)  
 
-This project is designed to be clean, beginner-friendly, and deployable on AWS EC2 or Render.
+This project is designed to be **clean**, **beginner-friendly**, and **deployable on AWS EC2 or Render**.
 
-🌟 Features
-📝 Notes Management
+---
 
-Create notes with title, content, and an optional image
+## 🌟 Features
 
-Edit existing notes
+### 📝 **Notes Management**
+- Create notes (title, content, image)
+- Edit any note
+- Delete (moves to Trash instead of permanent delete)
 
-Delete notes (moves to Trash, not permanently deleted)
+---
 
-🔍 Search & Sort
+### 🔍 **Search & Sort**
+- Search notes by title or content  
+- Sort by:
+  - Newest → Oldest  
+  - Oldest → Newest  
+- Filter notes by tags  
 
-Search notes by title or content
+---
 
-Sort by newest → oldest or oldest → newest
+### 🏷 **Tag System**
+- Add multiple tags to notes  
+- Filter based on tags  
 
-Filter notes by tags
+---
 
-🏷 Tag System
+### 🗑 **Trash (Soft Delete)**
+- Deleted notes go to Trash
+- Restore from Trash
+- Permanently delete if needed
 
-Add tags to categorize notes
+---
 
-Filter notes by tag
+### 👤 **User Authentication**
+- Register new user  
+- Secure login (password hashing)  
+- Each user sees only **their own notes**  
 
-🗑 Trash (Soft Delete)
+---
 
-Notes are not permanently deleted — moved to Trash
+## 🛠 Tech Stack
 
-Restore or permanently delete from Trash
+| Layer | Technology |
+|-------|------------|
+| Backend | Flask (Python) |
+| Database | SQLite |
+| Frontend | HTML + CSS (Jinja2 Templates) |
+| File Storage | Local `static/uploads/` |
+| Deployment Ready | AWS EC2, Render, Railway |
 
-👤 User Authentication
+---
 
-Register new account
-
-🛠 Tech Stack
-Layer	Technology
-Backend	Flask (Python)
-Database	SQLite
-Frontend	HTML + CSS (Jinja2 Templates)
-File Storage	Local static/uploads
-Future Deployment	AWS EC2 / S3 / RDS
-
-📁 Project Structure
+## 📁 Project Structure
 
 aws-notes-app/
 │── app.py
@@ -76,75 +87,82 @@ aws-notes-app/
     ├── login.html
     └── register.html
 
-⚙️ Installation & Setup
+## ⚙️ Installation & Setup
 
-1️⃣ Clone the repo
-git clone https://github.com/shreyansh-singh20/aws-notes-app.git
-cd aws-notes-app
+### 1️⃣ **Clone the Repo**
+- git clone https://github.com/shreyansh-singh20/aws-notes-app.git
+- cd aws-notes-app
 
-2️⃣ Create & activate virtual environment
-python -m venv venv
-Windows:
-venv\Scripts\activate
+---
 
-3️⃣ Install dependencies
-pip install -r requirements.txt
+### 2️⃣ **Create & Activate Virtual Environment**
+- python -m venv venv
+  windows
+- venv\Scripts\activate
 
-4️⃣ Run the app
-python app.py
+---
 
-Now visit:
-👉 http://127.0.0.1:5000
+### 3️⃣ **Install Dependencies**
+- pip install -r requirements.txt
 
-🗑 How Soft Delete (Trash) Works
+---
 
-Deleting a note sets is_trashed = 1
+### 4️⃣ **Run the App**
+- python app.py
 
-Trash page shows all trashed notes
+---
 
-Users can:
 
-Restore → Moves back to main notes
+## ✔️ Now Open the App in Browser
+### 👉 **http://127.0.0.1:5000**
 
-Delete Permanently → Removed from DB
+---
 
-🧪 Upcoming Improvements
+## 🗑 How Soft Delete (Trash) Works
 
-Dark Mode
+- Notes include an is_trashed field
+- When deleted → moved to Trash
+- Trash page shows trashed notes
+- You can:
+    - Restore → back to active notes
+    - Permanently Delete → removed from DB
+ 
+---
 
-Multi-user shared notes
+## 🧪 Upcoming Improvements
 
-S3 image storage
+### 🌙 **Dark Mode**
+### 👥 **Shared notes / collaboration**
+### ☁ **AWS S3 storage for images**
+### 🚀 **Deployment on AWS EC2 (Gunicorn + Nginx)**
+### ⚛ **React frontend version**
 
-EC2 Deployment (AWS)
+---
 
-React frontend
+## 🌎 Deployment Ready
+This project is structured so it can easily be deployed on:
 
-🌎 Deployment Ready
+## **AWS EC2**
+- Install Python
+- Clone this repo
+- Install dependencies
+- Configure Gunicorn + Nginx
+- Run app
 
-This project is structured so it can be deployed to:
+---
 
-AWS EC2
+## **Render / Railway**
+- One-click deployment supported
 
-Install Python
+---
 
-Clone repo
+## 🤝 Contributing
 
-pip install -r requirements.txt
+Pull requests are welcome!
+Feel free to open issues or suggest improvements.
 
-Run using Gunicorn + Nginx
+---
 
-Render / Railway
+## ⭐ Show Your Support
 
-One-click deployment
-
-🤝 Contributing
-
-Pull requests are welcome! Feel free to open issues or suggest improvements.
-
-⭐ Show Your Support
-
-If you like this project, give it a star ⭐ on GitHub!
-Login securely (password hashing)
-
-Each user sees only their own notes
+If this project helped you, give it a star ⭐ on GitHub!
