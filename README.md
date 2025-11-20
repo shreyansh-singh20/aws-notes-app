@@ -67,7 +67,7 @@ This project is designed to be **clean**, **beginner-friendly**, and **deployabl
 ---
 
 ## 📁 Project Structure
-
+```
 aws-notes-app/
 │── app.py
 │── db.py
@@ -86,6 +86,7 @@ aws-notes-app/
     ├── view.html
     ├── login.html
     └── register.html
+```
 
 ## ⚙️ Installation & Setup
 
