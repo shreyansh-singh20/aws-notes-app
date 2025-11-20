@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Trash</h2>
+{% if notes|length == 0 %}
+  <p>Trash is empty.</p>
+{% endif %}
+<div class="row">
+  {% for note in notes %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        {% if note['image_path'] %}
+          <img src="/{{ note['image_path'] }}" class="card-img-top" style="height:140px; object-fit:cover;">
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <h5>{{ note['title'] }}</h5>
+          <p class="mb-2">{{ note['content'][:120] }}{% if note['content']|length>120 %}...{% endif %}</p>
+          <div class="mt-auto">
+            <a href="{{ url_for('restore', note_id=note['id']) }}" class="btn btn-sm btn-success">Restore</a>
+            <a href="{{ url_for('delete_permanent', note_id=note['id']) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete permanently?')">Delete</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

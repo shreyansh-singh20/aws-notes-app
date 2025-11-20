@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex mb-3">
+  <div class="me-3">
+    <select id="sort" class="form-select" onchange="applyFilterSort()">
+      <option value="newest" {% if sort=='newest' %}selected{% endif %}>Newest</option>
+      <option value="oldest" {% if sort=='oldest' %}selected{% endif %}>Oldest</option>
+    </select>
+  </div>
+  <div class="me-3">
+    <select id="filter" class="form-select" onchange="applyFilterSort()">
+      <option value="">All</option>
+      <option value="with-image" {% if filter_by=='with-image' %}selected{% endif %}>With Image</option>
+      <option value="no-image" {% if filter_by=='no-image' %}selected{% endif %}>No Image</option>
+    </select>
+  </div>
+  <div class="me-3">
+    <input id="tag" class="form-control" placeholder="Filter by tag" value="{{ tag or '' }}">
+  </div>
+  <div>
+    <button class="btn btn-primary" onclick="applyFilterSort()">Apply</button>
+  </div>
+</div>
+
+<div class="row">
+  {% if notes|length == 0 %}
+    <div class="col-12"><p>No notes found.</p></div>
+  {% endif %}
+  {% for note in notes %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        {% if note['image_path'] %}
+          <img src="/{{ note['image_path'] }}" class="card-img-top" style="height:180px; object-fit:cover;">
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ note['title'] }}</h5>
+          <p class="card-text">{{ note['content'][:140] }}{% if note['content']|length > 140 %}...{% endif %}</p>
+          {% if note['tags'] %}
+            <p>
+            {% for t in note['tags'].split(',') %}
+              <span class="badge bg-secondary">{{ t }}</span>
+            {% endfor %}
+            </p>
+          {% endif %}
+          <div class="mt-auto">
+            <a href="{{ url_for('view_note', note_id=note['id']) }}" class="btn btn-sm btn-primary">View</a>
+            <a href="{{ url_for('edit', note_id=note['id']) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <a href="{{ url_for('move_to_trash', note_id=note['id']) }}" class="btn btn-sm btn-danger" onclick="return confirm('Move to trash?')">Trash</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+function applyFilterSort(){
+  const q = new URLSearchParams(window.location.search).get('q') || '';
+  const sort = document.getElementById('sort').value;
+  const filter = document.getElementById('filter').value;
+  const tag = document.getElementById('tag').value;
+  let url = new URL(window.location.href);
+  url.searchParams.set('sort', sort);
+  if(filter) url.searchParams.set('filter', filter); else url.searchParams.delete('filter');
+  if(tag) url.searchParams.set('tag', tag); else url.searchParams.delete('tag');
+  if(q) url.searchParams.set('q', q);
+  window.location = url.toString();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ note['title'] }}</h2>
+{% if note['image_path'] %}
+  <img src="/{{ note['image_path'] }}" style="max-width:100%; margin-bottom:10px;">
+{% endif %}
+<p>{{ note['content'] }}</p>
+{% if note['tags'] %}
+  <p>
+  {% for t in note['tags'].split(',') %}
+    <span class="badge bg-secondary">{{ t }}</span>
+  {% endfor %}
+  </p>
+{% endif %}
+<p><small>Created: {{ note['created_at'] }}</small></p>
+<a class="btn btn-secondary" href="{{ url_for('index') }}">Back</a>
+{% endblock %}
